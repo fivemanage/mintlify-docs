@@ -3,9 +3,9 @@
   "theme": "mint",
   "name": "Fivemanage Docs",
   "colors": {
-    "primary": "#fbb15b",
-    "light": "#fbb15b",
-    "dark": "#fbb15b"
+    "primary": "#0D5DDE",
+    "light": "#3C83F6",
+    "dark": "#0D5DDE"
   },
   "favicon": "/images/Fivemanage-(Favicon).jpg",
   "navigation": {

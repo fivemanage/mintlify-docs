@@ -1,9 +1,9 @@
 ---
 title: "Best practices"
-description: "Learn how to effectively use Fivemanage logging with the REST API and SDKs."
+description: "Learn how to effectively use Arkser logging with the REST API and SDKs."
 ---
 
-Effective logging is crucial for monitoring your game server's health, debugging issues, and understanding player behavior. Fivemanage provides a robust logging system accessible via a REST API and various SDKs. This guide covers best practices for logging, including code examples for the FiveM SDK, the REST API, and the Hytale SDK.
+Effective logging is crucial for monitoring your game server's health, debugging issues, and understanding player behavior. Arkser provides a robust logging system accessible via a REST API and various SDKs. This guide covers best practices for logging, including code examples for the FiveM SDK, the REST API, and the Hytale SDK.
 
 ## General Best Practices
 
@@ -50,7 +50,7 @@ Use standard log levels to categorize the severity of events:
 
 ### 4. Batch Logs
 
-Sending logs one by one can impact performance. Batch logs together and send them in intervals (e.g., every 5 seconds or when 50 logs are accumulated). The Fivemanage API supports batch ingestion.
+Sending logs one by one can impact performance. Batch logs together and send them in intervals (e.g., every 5 seconds or when 50 logs are accumulated). The Arkser API supports batch ingestion.
 
 ### 5. Use Datasets
 
@@ -60,7 +60,7 @@ Organize your logs into datasets using the `X-Fivemanage-Dataset` header. This h
 
 ## REST API
 
-The Fivemanage REST API is the most flexible way to send logs. It can be used from any language or platform that supports HTTP requests.
+The Arkser REST API is the most flexible way to send logs. It can be used from any language or platform that supports HTTP requests.
 
 ### Endpoint
 
@@ -140,7 +140,7 @@ exports.fivemanage:log("error", "Failed to save player data", {
 
 ## Hytale SDK
 
-For Hytale servers (Java/Kotlin), you can use the Fivemanage SDK or make direct HTTP requests.
+For Hytale servers (Java/Kotlin), you can use the Arkser SDK or make direct HTTP requests.
 
 ### Usage (Java/Kotlin)
 
@@ -178,7 +178,7 @@ try {
 
 ## OpenTelemetry Integration
 
-Fivemanage supports OpenTelemetry standards. While the current API focuses on structured logs, you can include trace context in your metadata to link logs with traces.
+Arkser supports OpenTelemetry standards. While the current API focuses on structured logs, you can include trace context in your metadata to link logs with traces.
 
 ### Including Trace Context
 

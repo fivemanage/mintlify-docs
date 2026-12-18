@@ -8,7 +8,7 @@ title: "LB Phone"
 
 ## Configuring
 
-First open `lb-phone/config/config.lua` and set all upload methods to `Fivemanage`
+To upload to Arkser, open `lb-phone/config/config.lua` and set all upload methods to `Fivemanage`, the provider name LB Phone uses.
 
 ```lua lb-phone/config/config.lua
 Config.UploadMethod.Video = "Fivemanage"
@@ -16,7 +16,7 @@ Config.UploadMethod.Image = "Fivemanage"
 Config.UploadMethod.Audio = "Fivemanage"
 ```
 
-Now set the API token you got from Fivemanage in `lb-phone/server/apiKeys.lua`
+Set your Arkser API token in `lb-phone/server/apiKeys.lua`:
 
 ```lua lb-phone/server/apiKeys.lua
 API_KEYS = {

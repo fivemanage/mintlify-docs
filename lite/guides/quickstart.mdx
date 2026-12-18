@@ -1,11 +1,11 @@
 ---
 title: 'Quickstart'
-description: 'Get Fivemanage Lite up and running in minutes using Docker.'
+description: 'Get Arkser Lite up and running in minutes using Docker.'
 ---
 
 # Quickstart
 
-You can deploy Fivemanage Lite using the pre-built Docker image or by orchestrating the entire stack with Docker Compose.
+You can deploy Arkser Lite using the pre-built Docker image or by orchestrating the entire stack with Docker Compose.
 
 ## Option A: Production Docker Run
 
@@ -13,7 +13,7 @@ If you already have your databases (Postgres/ClickHouse) running, you can start 
 
 ```bash
 docker run -d \
-  --name fivemanage-lite \
+  --name arkser-lite \
   -p 8080:8080 \
   -e DSN="postgres://user:password@your-postgres-host:5432/fivemanage?sslmode=disable" \
   -e CLICKHOUSE_HOST="your-clickhouse-host:9000" \
@@ -44,7 +44,7 @@ services:
       - AWS_ENDPOINT=http://lite-minio:9000
       - AWS_ACCESS_KEY_ID=minioadmin
       - AWS_SECRET_ACCESS_KEY=minioadmin123
-      - AWS_BUCKET=fivemanage
+      - AWS_BUCKET=arkser
       - AWS_REGION=us-east-1
     depends_on:
       - lite-database

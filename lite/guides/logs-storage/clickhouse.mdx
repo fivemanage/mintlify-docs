@@ -5,7 +5,7 @@ description: 'Configure ClickHouse for high-performance log ingestion.'
 
 # ClickHouse Setup
 
-Fivemanage Lite uses **ClickHouse** as its primary storage engine for structured logs. ClickHouse is an open-source column-oriented database management system that allows generating analytical data reports in real-time.
+Arkser Lite uses **ClickHouse** as its primary storage engine for structured logs. ClickHouse is an open-source column-oriented database management system that allows generating analytical data reports in real-time.
 
 It is chosen for its exceptional performance with high-volume write operations (log ingestion) and fast analytical queries (filtering and searching logs).
 
@@ -40,7 +40,7 @@ services:
     restart: always
     ports:
       - '8123:8123'   # HTTP Interface
-      - '9000:9000'   # Native Interface (Used by Fivemanage Lite)
+      - '9000:9000'   # Native Interface (Used by Arkser Lite)
     environment:
       - CLICKHOUSE_USER=default
       - CLICKHOUSE_PASSWORD=your_secure_password
@@ -67,9 +67,9 @@ volumes:
 | `CLICKHOUSE_PASSWORD` | The password for the user. | `password` |
 | `CLICKHOUSE_DB` | The default database to create on startup. | `default` |
 
-### Connecting Fivemanage Lite
+### Connecting Arkser Lite
 
-Once ClickHouse is running, configure Fivemanage Lite to connect to it using the following environment variables:
+Once ClickHouse is running, configure Arkser Lite to connect to it using the following environment variables:
 
 ```bash
 CLICKHOUSE_HOST=localhost:9000
@@ -93,7 +93,7 @@ ClickHouse loves RAM. For a small to medium community, **4GB - 8GB RAM** is a go
 
 ### 4. Security
 *   **Change the default password**: Never use `password` in production.
-*   **Network Isolation**: Do not expose port `9000` (Native) or `8123` (HTTP) to the public internet. Only Fivemanage Lite needs access to port `9000`.
+*   **Network Isolation**: Do not expose port `9000` (Native) or `8123` (HTTP) to the public internet. Only Arkser Lite needs access to port `9000`.
 
 ## Troubleshooting
 

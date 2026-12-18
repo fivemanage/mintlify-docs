@@ -4,13 +4,13 @@ description: "Generate secure, temporary URLs for direct media uploads."
 icon: "brackets-curly"
 ---
 
-Presigned URLs allow you to grant temporary permission to upload a file directly to Fivemanage without sharing your API key with the client.
+Presigned URLs allow you to grant temporary permission to upload a file directly to Arkser without sharing your API key with the client.
 
 ## Server-Side Export
 
 ### `requestPresignedUrl`
 
-Requests a presigned URL from the Fivemanage API.
+Requests a presigned URL from the Arkser API.
 
 **Definition:**
 ```typescript
@@ -41,7 +41,7 @@ exports.fmsdk.requestPresignedUrl("video").then((url) => {
 ## How it works
 
 1. **Server Request**: Your server script calls `requestPresignedUrl`.
-2. **API Response**: Fivemanage returns a unique, time-limited URL.
+2. **API Response**: Arkser returns a unique, time-limited URL.
 3. **Client Upload**: Your server sends this URL to the client (e.g., via a NUI callback or client event).
 4. **Direct Upload**: The client performs an HTTP PUT or POST request to that URL with the file data.
 

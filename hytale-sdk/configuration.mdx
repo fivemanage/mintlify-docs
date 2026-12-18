@@ -4,7 +4,7 @@ description: "Configure your logging providers and event tracking."
 icon: "pen-ruler"
 ---
 
-The Fivemanage Logger is configured using a `config.json` file located in `mods/Fivemanage_Logger/config.json`.
+Configure the Arkser Logger in `mods/Fivemanage_Logger/config.json`.
 
 ## Configuration Structure
 
@@ -14,7 +14,7 @@ The configuration is divided into two main sections: `LogProvider` and `Events`.
 {
   "LogProvider": {
     "Provider": "fivemanage",
-    "ApiKey": "your-fivemanage-api-key",
+    "ApiKey": "your-arkser-api-key",
     "Endpoint": "",
     "Username": "",
     "Password": "",
@@ -42,7 +42,7 @@ The configuration is divided into two main sections: `LogProvider` and `Events`.
 | Option            | Type      | Description                                                                  |
 | :---------------- | :-------- | :--------------------------------------------------------------------------- |
 | `Provider`        | `string`  | The logging backend to use: `fivemanage`, `grafana-loki`, or `loki`.         |
-| `ApiKey`          | `string`  | Your Fivemanage API key (required for `fivemanage` provider).                |
+| `ApiKey`          | `string`  | Your Arkser API key (required for the `fivemanage` provider).                |
 | `Endpoint`        | `string`  | The Loki push endpoint URL (required for `grafana-loki`).                    |
 | `Username`        | `string`  | Basic auth username for Grafana Loki.                                        |
 | `Password`        | `string`  | Basic auth password/API key for Grafana Loki.                                |
@@ -57,9 +57,9 @@ The configuration is divided into two main sections: `LogProvider` and `Events`.
 
 ## Provider Specifics
 
-### Fivemanage Cloud
+### Arkser Cloud
 
-To use Fivemanage Cloud, set the provider to `fivemanage` and provide your API key.
+To use Arkser Cloud, set the provider to `fivemanage` and provide your API key.
 
 ```json
 "LogProvider": {

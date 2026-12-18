@@ -1,10 +1,10 @@
 ---
 title: "Configuration"
-description: "Detailed explanation of the configuration options available in the Fivemanage SDK."
+description: "Detailed explanation of the configuration options available in the Arkser SDK."
 icon: "pen-paintbrush"
 ---
 
-The Fivemanage SDK can be configured using both FiveM ConVars and a `config.json` file.
+The Arkser SDK can be configured using both FiveM ConVars and a `config.json` file.
 
 ## API Keys (ConVars)
 
@@ -12,8 +12,8 @@ API keys are sensitive and should be set in your `server.cfg` using ConVars. Thi
 
 | ConVar | Description | Required For |
 | --- | --- | --- |
-| `FIVEMANAGE_MEDIA_API_KEY` | Your Fivemanage Media API key. | Images, Videos, Audio |
-| `FIVEMANAGE_LOGS_API_KEY` | Your Fivemanage Logs API key. | Cloud Logging |
+| `FIVEMANAGE_MEDIA_API_KEY` | Your Arkser Media API key. | Images, Videos, Audio |
+| `FIVEMANAGE_LOGS_API_KEY` | Your Arkser Logs API key. | Cloud Logging |
 
 ```cfg
 set FIVEMANAGE_MEDIA_API_KEY "your_media_api_key"
@@ -31,7 +31,7 @@ The `config.json` file located in the `fmsdk` folder allows you to customize the
 | `logs.level` | `string` | `"info"` | The minimum log level to capture. Must be one of the levels defined in `logs.levels`. |
 | `logs.levels` | `string[]` | `["error", "warn", "info", "debug"]` | Defines the hierarchy of log levels. |
 | `logs.console` | `boolean` | `true` | Whether to print logs to the server console. |
-| `logs.enableCloudLogging` | `boolean` | `true` | Whether to send logs to the Fivemanage cloud. |
+| `logs.enableCloudLogging` | `boolean` | `true` | Whether to send logs to the Arkser cloud. |
 | `logs.appendPlayerIdentifiers` | `boolean` | `true` | Automatically append player identifiers (license, discord, etc.) to logs when `playerSource` is provided. |
 | `logs.excludedPlayerIdentifiers` | `string[]` | `["ip"]` | List of identifier types to exclude from logs for privacy. |
 | `logs.excludeInDepthMetadata` | `boolean` | `false` | If true, excludes some internal metadata like server session IDs. |
@@ -58,7 +58,7 @@ Each event category has the following structure:
 ```
 
 - `enabled`: Set to `true` to enable automatic logging for this category.
-- `dataset`: The name of the dataset in Fivemanage where these logs should be sent.
+- `dataset`: The name of the dataset in Arkser where these logs should be sent.
 
 ## Example config.json
 

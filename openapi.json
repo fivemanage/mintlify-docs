@@ -1,8 +1,8 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "description": "This is the API server for Fivemanage, providing endpoints for media management, logging, and SDK integration.",
-        "title": "Fivemanage API",
+        "description": "This is the API server for Arkser, providing endpoints for media management, logging, and SDK integration.",
+        "title": "Arkser API",
         "termsOfService": "https://fivemanage.com/legal/terms-of-service",
         "contact": {
             "name": "Support",

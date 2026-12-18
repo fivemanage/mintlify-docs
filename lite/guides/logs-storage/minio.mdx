@@ -5,7 +5,7 @@ description: 'Configure MinIO for self-hosted S3-compatible storage.'
 
 # MinIO Setup
 
-Fivemanage Lite supports any S3-compatible storage provider for handling file uploads. **MinIO** is the recommended solution for a fully self-hosted environment, offering high-performance object storage that is API compatible with Amazon S3.
+Arkser Lite supports any S3-compatible storage provider for handling file uploads. **MinIO** is the recommended solution for a fully self-hosted environment, offering high-performance object storage that is API compatible with Amazon S3.
 
 ## Running MinIO
 
@@ -59,22 +59,22 @@ volumes:
 | `MINIO_ROOT_USER` | The admin username. | `minioadmin` |
 | `MINIO_ROOT_PASSWORD` | The admin password. | `minioadmin123` |
 
-### Connecting Fivemanage Lite
+### Connecting Arkser Lite
 
-Once MinIO is running, you need to create a bucket (e.g., `fivemanage`) and configure the application to connect to it.
+Once MinIO is running, you need to create a bucket (e.g., `arkser`) and configure the application to connect to it.
 
 1.  **Access the Console**: Go to `http://localhost:9001` and login.
-2.  **Create Bucket**: Create a new bucket named `fivemanage`.
-3.  **Set Policy**: Ensure the bucket or specific paths are accessible if you want public downloads (though Fivemanage Lite handles signed URLs for private files).
+2.  **Create Bucket**: Create a new bucket named `arkser`.
+3.  **Set Policy**: Ensure the bucket or specific paths are accessible if you want public downloads (though Arkser Lite handles signed URLs for private files).
 
-Configure Fivemanage Lite with these environment variables:
+Configure Arkser Lite with these environment variables:
 
 ```bash
 S3_PROVIDER=minio
 AWS_ENDPOINT=http://localhost:9000
 AWS_ACCESS_KEY_ID=minioadmin
 AWS_SECRET_ACCESS_KEY=your_secure_password
-AWS_BUCKET=fivemanage
+AWS_BUCKET=arkser
 AWS_REGION=us-east-1
 ```
 
@@ -88,7 +88,7 @@ Always mount a volume for `/data`. Losing this volume means losing all uploaded 
 *   **TLS/SSL**: In a production environment, you should run MinIO behind a reverse proxy (like Nginx or Traefik) that handles SSL termination, or configure MinIO with certificates directly.
 
 ### 3. Public Access
-By default, MinIO buckets are private. Fivemanage Lite generates presigned URLs for secure access. If you need public hosting (e.g., for direct image linking without signatures), you will need to configure the bucket policy in MinIO to allow `readonly` access to the `*` resource.
+By default, MinIO buckets are private. Arkser Lite generates presigned URLs for secure access. If you need public hosting (e.g., for direct image linking without signatures), you will need to configure the bucket policy in MinIO to allow `readonly` access to the `*` resource.
 
 ## Troubleshooting
 

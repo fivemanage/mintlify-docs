@@ -194,8 +194,8 @@
     ]
   },
   "logo": {
-    "light": "/images/arkser-wordmark-1600.png",
-    "dark": "/images/arkser-wordmark-1600.png"
+    "light": "/images/arkser-light-mode-docs.png",
+    "dark": "/images/arkser-dark-mode-docs.png"
   },
   "navbar": {
     "links": [

@@ -194,8 +194,8 @@
     ]
   },
   "logo": {
-    "light": "/images/Fivemanage-(PNG).png",
-    "dark": "/images/fivemange-dark.png"
+    "light": "/images/arkser-wordmark-1600.png",
+    "dark": "/images/arkser-wordmark-1600.png"
   },
   "navbar": {
     "links": [
@@ -225,7 +225,7 @@
   "footer": {
     "socials": {
       "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
+      "github": "https://github.com/arkser-hq",
       "linkedin": "https://linkedin.com/company/mintlify"
     }
   }

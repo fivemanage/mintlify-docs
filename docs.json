@@ -7,7 +7,10 @@
     "light": "#3C83F6",
     "dark": "#0D5DDE"
   },
-  "favicon": "/images/Fivemanage-(Favicon).jpg",
+  "favicon": {
+    "light": "/images/favicon-256.png",
+    "dark": "/images/favicon-256-darkmode-docs.png"
+  },
   "navigation": {
     "global": {
       "anchors": [

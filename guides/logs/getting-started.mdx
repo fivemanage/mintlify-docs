@@ -1,0 +1,23 @@
+---
+title: "Getting started"
+description: "Send your first log event to Arkser and find it in your dashboard."
+---
+
+In the [Arkser dashboard](https://app.arkser.com), open your workspace and select **API Keys**. Create a token with the **Logs** scope. Set it as `ARKSER_LOGS_KEY` in your terminal.
+
+## Send an event
+
+The [log ingestion endpoint](/api-reference/logging/ingest-logs) accepts an array, even for a single event.
+
+```bash
+curl --fail-with-body https://api.arkser.com/api/v3/logs \
+  -H "Authorization: $ARKSER_LOGS_KEY" \
+  -H "Content-Type: application/json" \
+  -d '[{"level":"info","message":"Server started","metadata":{"region":"eu"}}]'
+```
+
+## Find the event
+
+Open **Logs** in the same workspace. Select the default dataset and search for `Server started`. Expand the event to check the `region` field.
+
+To send events to a specific dataset, include the `X-Fivemanage-Dataset` header with its name. See [logging best practices](/guides/logs/best-practices) and [game integrations](/guides/logs/game-integrations).

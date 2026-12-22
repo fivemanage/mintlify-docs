@@ -3,10 +3,10 @@
     "info": {
         "description": "This is the API server for Arkser, providing endpoints for media management, logging, and SDK integration.",
         "title": "Arkser API",
-        "termsOfService": "https://fivemanage.com/legal/terms-of-service",
+        "termsOfService": "https://arkser.com/legal/terms-of-service",
         "contact": {
             "name": "Support",
-            "email": "support@fivemanage.com"
+            "email": "support@arkser.com"
         },
         "version": "1.0"
     },
@@ -1151,7 +1151,7 @@
     },
     "servers": [
         {
-            "url": "https://api.fivemanage.com/api"
+            "url": "https://api.arkser.com/api"
         }
     ],
     "components": {
@@ -1198,7 +1198,7 @@
                     },
                     "originalUrl": {
                         "type": "string",
-                        "example": "https://r2.fivemanage.com/23492kdx23121/7F9pGhN8qwErT1vx5aZk.jpg"
+                        "example": "https://files.arksercdn.com/23492kdx23121/7F9pGhN8qwErT1vx5aZk.jpg"
                     },
                     "size": {
                         "type": "integer"
@@ -1237,11 +1237,11 @@
                     },
                     "originalUrl": {
                         "type": "string",
-                        "example": "https://r2.fivemanage.com/23492kdx23121/7F9pGhN8qwErT1vx5aZk.jpg"
+                        "example": "https://files.arksercdn.com/23492kdx23121/7F9pGhN8qwErT1vx5aZk.jpg"
                     },
                     "url": {
                         "type": "string",
-                        "example": "https://r2.fivemanage.com/23492kdx23121/7F9pGhN8qwErT1vx5aZk.jpg"
+                        "example": "https://files.arksercdn.com/23492kdx23121/7F9pGhN8qwErT1vx5aZk.jpg"
                     }
                 }
             },
@@ -1368,7 +1368,7 @@
                 "properties": {
                     "presignedUrl": {
                         "type": "string",
-                        "example": "https://fmapi.net/api/v3/file/presigned-url/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                        "example": "https://api.arkser.com/api/v3/file/presigned-url/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
                     }
                 }
             },

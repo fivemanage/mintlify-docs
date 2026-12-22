@@ -14,22 +14,22 @@ To get a presigned URL, you first need to request for it. Here we'll go through 
       <Tab title="cURL">
         ```bash
         curl --request GET \
-        	--url 'https://api.fivemanage.com/api/v3/file/presigned-url' \
-        	--header 'Authorization: YOUR_API_TOKEN' \
+          --url 'https://api.arkser.com/api/v3/file/presigned-url' \
+          --header 'Authorization: YOUR_API_TOKEN'
         ```
 
         You will then get a response that looks like this:
 
         ```json
         {
-        	"data": {
-            	"presignedUrl": "https://api.fivemanage.com/api/v3/file/presigned-url/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-          	},
-        	"status": "ok"
+          "data": {
+            "presignedUrl": "https://api.arkser.com/api/v3/file/presigned-url/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "status": "ok"
         }
         ```
 
-        This is the url that you will be using in order to upload the file.
+        Set `PRESIGNED_URL` to the returned `data.presignedUrl` for the examples below.
       </Tab>
       <Tab title="Node">
         ```javascript
@@ -41,7 +41,7 @@ To get a presigned URL, you first need to request for it. Here we'll go through 
         	}
         };
         
-        fetch('https://api.fivemanage.com/api/v3/file/presigned-url', options)
+        fetch('https://api.arkser.com/api/v3/file/presigned-url', options)
         	.then(response => response.json())
             .then(response => console.log(response))
         	.catch(err => console.error(err));
@@ -52,11 +52,10 @@ To get a presigned URL, you first need to request for it. Here we'll go through 
   <Step title="Uploading files">
     <Tabs>
       <Tab title="cURL">
-        ```http
+        ```bash
         curl --request POST \
-        	--url https://api.fivemanage.com/api/v3/file/presigned-url/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9... \
-        	--header 'Content-Type: multipart/form-data' \
-        	--form file=path/to/your/file.png
+          --url "$PRESIGNED_URL" \
+          --form "file=@image.png"
         ```
 
         ### Response
@@ -67,7 +66,7 @@ To get a presigned URL, you first need to request for it. Here we'll go through 
         {
           "data": {
             "id": "7F9pGhN8qwErT1vx5aZk",
-            "url": "https://r2.fivemanage.com/6E9pGhN8qwErT1vx5aZk/7F9pGhN8qwErT1vx5aZk.jpg"
+            "url": "https://files.arksercdn.com/6E9pGhN8qwErT1vx5aZk/7F9pGhN8qwErT1vx5aZk.jpg"
           },
           "status": "ok"
         }
@@ -77,9 +76,10 @@ To get a presigned URL, you first need to request for it. Here we'll go through 
         ```javascript
         const axios = require('axios');
         const fs = require('fs');
+        const FormData = require('form-data');
         
         // this is the URL you got from the server-side.
-        const url = 'https://api.fivemanage.com/api/v3/file/presigned-url/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+        const url = process.env.PRESIGNED_URL;
              
         const formData = new FormData();
              
@@ -91,9 +91,9 @@ To get a presigned URL, you first need to request for it. Here we'll go through 
         }));
              
         axios.post(url, formData).then(res => {
-        	console.log(res.data.url);
+          console.log(res.data.data.url);
         }).catch(err => {
-        	console.error(err);
+          console.error(err.message);
         });
         ```
 

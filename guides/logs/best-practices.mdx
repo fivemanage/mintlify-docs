@@ -64,7 +64,7 @@ The Arkser REST API is the most flexible way to send logs. It can be used from a
 
 ### Endpoint
 
-`POST https://api.fivemanage.com/api/v3/logs`
+`POST https://api.arkser.com/api/v3/logs`
 
 ### Authentication
 
@@ -77,7 +77,7 @@ The body should be a JSON array of log objects.
 ### Example (cURL)
 
 ```bash
-curl -X POST https://api.fivemanage.com/api/v3/logs \
+curl -X POST https://api.arkser.com/api/v3/logs \
   -H "Authorization: YOUR_API_TOKEN" \
   -H "Content-Type: application/json" \
   -H "X-Fivemanage-Dataset: production" \
@@ -111,20 +111,20 @@ The FiveM SDK simplifies logging from your FiveM server resources. It handles au
 
 ### Installation
 
-Ensure you have the `fivemanage` resource installed and configured with your API token.
+[Install the `fmsdk` resource](/fivem-sdk/installation) and configure it with your Logs token.
 
 ### Usage (Lua)
 
 ```lua
 -- Log an info message
-exports.fivemanage:log("info", "Player spawned", {
+exports.fmsdk:Log("default", "info", "Player spawned", {
     playerId = source,
     model = "mp_m_freemode_01",
     coords = GetEntityCoords(GetPlayerPed(source))
 })
 
 -- Log an error
-exports.fivemanage:log("error", "Failed to save player data", {
+exports.fmsdk:Log("default", "error", "Failed to save player data", {
     playerId = source,
     error = "Database timeout"
 })
@@ -142,30 +142,16 @@ exports.fivemanage:log("error", "Failed to save player data", {
 
 For Hytale servers (Java/Kotlin), you can use the Arkser SDK or make direct HTTP requests.
 
-### Usage (Java/Kotlin)
+### Usage (Java)
 
-Assuming a hypothetical `FivemanageLogger` class wrapper:
+After [setting up the SDK](/hytale-sdk/usage), pass a dataset, message and metadata to the logger.
 
-```kotlin
-import com.fivemanage.sdk.FivemanageLogger
+```java
+import com.fivemanage.FivemanageLogger;
+import java.util.Map;
 
-val logger = FivemanageLogger("YOUR_API_TOKEN")
-
-// Log an info message
-logger.info("Player joined the adventure", mapOf(
-    "playerUuid" to player.uniqueId.toString(),
-    "world" to player.world.name
-))
-
-// Log an error with exception
-try {
-    // ... risky code ...
-} catch (e: Exception) {
-    logger.error("An error occurred", mapOf(
-        "exception" to e.message,
-        "stackTrace" to e.stackTraceToString()
-    ))
-}
+// Inside your event handler
+FivemanageLogger.info("default", "Player joined", Map.of("world", "spawn"));
 ```
 
 ### Best Practices for Hytale

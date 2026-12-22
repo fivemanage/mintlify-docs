@@ -28,14 +28,14 @@ In V3, the form field for the file content is always `file`, regardless of the m
 
 **V2 Request:**
 ```bash
-curl -X POST https://api.fivemanage.com/api/v2/image \
+curl -X POST https://api.arkser.com/api/v2/image \
   -H "Authorization: YOUR_API_TOKEN" \
   -F "image=@/path/to/image.png"
 ```
 
 **V3 Request:**
 ```bash
-curl -X POST https://api.fivemanage.com/api/v3/file \
+curl -X POST https://api.arkser.com/api/v3/file \
   -H "Authorization: YOUR_API_TOKEN" \
   -F "file=@/path/to/image.png"
 ```
@@ -69,7 +69,7 @@ The response structure remains consistent, returning the file ID and URL.
 {
   "data": {
     "id": "file_123456789",
-    "url": "https://r2.fivemanage.com/..."
+    "url": "https://files.arksercdn.com/..."
   }
 }
 ```
@@ -82,13 +82,13 @@ Presigned URLs allow you to generate a temporary upload URL that can be used wit
 
 **V2 Request:**
 ```bash
-curl -X GET "https://api.fivemanage.com/api/v2/presigned-url?fileType=image&expiresAt=1700000000" \
+curl -X GET "https://api.arkser.com/api/v2/presigned-url?fileType=image&expiresAt=1700000000" \
   -H "Authorization: YOUR_API_TOKEN"
 ```
 
 **V3 Request:**
 ```bash
-curl -X GET "https://api.fivemanage.com/api/v3/file/presigned-url?expiresAt=1700000000" \
+curl -X GET "https://api.arkser.com/api/v3/file/presigned-url?expiresAt=1700000000" \
   -H "Authorization: YOUR_API_TOKEN"
 ```
 
@@ -101,13 +101,13 @@ curl -X GET "https://api.fivemanage.com/api/v3/file/presigned-url?expiresAt=1700
 
 **V2 Request:**
 ```bash
-curl -X POST "https://api.fivemanage.com/api/v2/presigned-url/YOUR_TOKEN" \
+curl -X POST "https://api.arkser.com/api/v2/presigned-url/YOUR_TOKEN" \
   -F "image=@/path/to/image.png"
 ```
 
 **V3 Request:**
 ```bash
-curl -X POST "https://api.fivemanage.com/api/v3/file/presigned-url/YOUR_TOKEN" \
+curl -X POST "https://api.arkser.com/api/v3/file/presigned-url/YOUR_TOKEN" \
   -F "file=@/path/to/image.png"
 ```
 
@@ -132,7 +132,7 @@ The V3 Logs API **requires** an array of log objects. Single log objects are no 
 
 **V2 Request (Deprecated):**
 ```bash
-curl -X POST https://api.fivemanage.com/api/logs \
+curl -X POST https://api.arkser.com/api/logs \
   -H "Authorization: YOUR_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -144,7 +144,7 @@ curl -X POST https://api.fivemanage.com/api/logs \
 
 **V3 Request (Required):**
 ```bash
-curl -X POST https://api.fivemanage.com/api/v3/logs \
+curl -X POST https://api.arkser.com/api/v3/logs \
   -H "Authorization: YOUR_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '[

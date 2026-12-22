@@ -1,0 +1,37 @@
+---
+title: "Game integrations"
+description: "Send logs from FiveM, Hytale or another game server."
+---
+
+Create a **Logs** token in your [Arkser workspace](https://app.arkser.com). Keep it in your server configuration so players can't read it.
+
+## FiveM
+
+[Install the FiveM SDK](/fivem-sdk/installation) as `fmsdk`. Set `FIVEMANAGE_LOGS_API_KEY` in `server.cfg` and start `fmsdk` before your own resource. In a server script, try:
+
+```lua
+exports.fmsdk:Log("default", "info", "Garage opened", {
+    garage = "legion_sq"
+})
+```
+
+See [FiveM logs](/fivem-sdk/logs) for more examples.
+
+## Hytale
+
+[Install the logger plugin](/hytale-sdk/installation) and [configure the provider](/hytale-sdk/configuration) with your token. The published Java SDK still uses the `com.fivemanage` package. After adding the [SDK dependency](/hytale-sdk/usage), call the logger from your mod:
+
+```java
+import com.fivemanage.FivemanageLogger;
+import java.util.Map;
+
+// Inside your event handler
+FivemanageLogger.info("default", "Block mined", Map.of("item", "hytale:stone"));
+```
+
+## Roblox and other servers
+
+Use the [log ingestion API](/api-reference/logging/ingest-logs) from server-side code. For Roblox, enable HTTP requests and use `HttpService` from a server script. Send a JSON array of events and pass your Logs token in the `Authorization` header.
+
+Open **Logs** in the dashboard, choose the dataset you used and search for the event message. See [Getting started](/guides/logs/getting-started) for a test request.
+

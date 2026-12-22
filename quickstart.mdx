@@ -1,68 +1,46 @@
 ---
 title: "Quickstart"
-description: "Start using Arkser in a couple steps."
+description: "Create an Arkser account and upload your first image."
 icon: "bolt-lightning"
 ---
 
-## Get started in three steps
+## Step 1: Sign in
 
-Create an account, an API key and start uploading.
+Open the [Arkser dashboard](https://app.arkser.com). Sign in with email, GitHub or Discord, then create a workspace or select an existing one.
 
-### Step 1: Sign up
+## Step 2: Create an API key
 
-<AccordionGroup>
-  <Accordion title="Create your Arkser account" defaultOpen icon="user-crown">
-    Head over to [Arkser]([https://app.fivemanage.com]\(https://app.fivemanage.com/\)) to create your account.
-  </Accordion>
-  <Accordion title="Create your first team" icon="user-group-simple">
-    Once you have created your user, you will be able to create a team. Choose the name and the type of team you're creating. Once you've done that, come back here.
-  </Accordion>
-</AccordionGroup>
+Open **API Keys** in your workspace. Create a token with the **Images** or **Media** scope and give it a name you'll recognize. Copy the token and set it as the `ARKSER_API_KEY` environment variable in your terminal.
 
-### Step 2: Generate a API key
+<Warning>
+  Keep your key on the server. For uploads from a game client or browser, use a [presigned URL](/guides/uploading-files/presigned-urls).
+</Warning>
 
-<AccordionGroup>
-  <Accordion title="Install our GitHub app" defaultOpen icon="github">
-    Navigate over to [Tokens](https://app.fivemanage.com?to=/dashboard/:teamId/token) to create your first token.
+## Step 3: Upload an image
 
-    When creating an API key, you can choose between different scopes: 
+Run this command in a directory containing a file named `image.png`:
 
-    1. Images
-    2. Videos
-    3. Audio
-    4. Media (all of the above)
-    5. Logs
+```bash
+curl --fail-with-body https://api.arkser.com/api/v3/file \
+  -H "Authorization: $ARKSER_API_KEY" \
+  -F "file=@image.png"
+```
 
-    Give it a name that breifly explains what it's for.
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion title="Publish your docs" icon="rocket">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+Open the `data.url` link in the response to view your image. You can also find it in **Storage** in the same workspace.
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-  <Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-    Learn MDX syntax and start writing your documentation.
+  <Card title="Upload files" icon="image" href="/guides/uploading-files/images">
+    Add metadata or upload an image from Node.js.
   </Card>
-  <Card title="Customize style" icon="palette" href="/essentials/settings">
-    Make your docs match your brand perfectly.
+  <Card title="Send logs" icon="terminal" href="/guides/logs/getting-started">
+    Send an event and find it in your dashboard.
   </Card>
-  <Card title="Add code examples" icon="square-code" href="/essentials/code">
-    Include syntax-highlighted code blocks.
+  <Card title="Game integrations" icon="gamepad" href="/guides/logs/game-integrations">
+    Connect a game server to Arkser.
   </Card>
-  <Card title="API documentation" icon="code" href="/api-reference/introduction">
-    Auto-generate API docs from OpenAPI specs.
+  <Card title="API reference" icon="code" href="/api-reference/introduction">
+    Check authentication and request formats.
   </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

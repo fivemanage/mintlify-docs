@@ -8,37 +8,36 @@ title: "Videos"
 
 ### Getting started
 
-In order to send vidoes to the Upload API, you can do so by sending a POST request to the https://api.fivemanage.com/api/v3/file endpoint.
-
-To upload video, simply submit a form with a form field called `file` with your video as value. As well as metadata.
+Send a `POST` request to `https://api.arkser.com/api/v3/file`. Use `multipart/form-data` with the video in the `file` field. You can also include metadata as a JSON string.
 
 ### Uploading a video
 
 ```js
 const axios = require('axios');
 const fs = require('fs');
+const FormData = require('form-data');
 
 const apiKey = 'YOUR_API_TOKEN';
-const url = 'https://api.fivemanage.com/api/v3/file';
+const url = 'https://api.arkser.com/api/v3/file';
 
 const formData = new FormData();
 
-formData.append('file', yourVideoBlob);
+formData.append('file', fs.createReadStream('video.mp4'));
 // Optional metadata field (JSON string)
 formData.append("metadata", JSON.stringify({
     name: 'My video',
-    description: 'This is a video of something cool",
-    // or any other field
+    description: 'Gameplay clip',
 }));
 
 axios.post(url, formData, {
     headers: {
+        ...formData.getHeaders(),
         Authorization: apiKey,
     }
 }).then(res => {
-    console.log(res.data.url);
+    console.log(res.data.data.url);
 }).catch(err => {
-    console.error(err);
+    console.error(err.message);
 });
 ```
 
@@ -50,7 +49,7 @@ axios.post(url, formData, {
 {
   "data": {
     "id": "7F9pGhN8qwErT1vx5aZk",
-    "url": "https://r2.fivemanage.com/6E9pGhN8qwErT1vx5aZk/7F9pGhN8qwErT1vx5aZk.mp4"
+    "url": "https://files.arksercdn.com/6E9pGhN8qwErT1vx5aZk/7F9pGhN8qwErT1vx5aZk.mp4"
   },
   "status": "ok"
 }
@@ -58,7 +57,7 @@ axios.post(url, formData, {
 
 ### Deleting a video
 
-When we want to delete a video, we can do so by sending a DELETE request to the [https://api.fivemanage.com/api/v3/file/:path ](https://api.fivemanage.com/api/v3/file/:path)endpoint.
+To delete a video, send a [DELETE request](/api-reference/files/delete-file) to `https://api.arkser.com/api/v3/file/:path`.
 
 The `:id` parameter should be the ID of the video you want to delete. You can get the ID from the response when you upload a video (see above).
 
@@ -67,7 +66,7 @@ import axios from "axios";
 
 const options = {
   method: 'DELETE',
-  url: 'http://api.fivemanage.com/api/v3/file/0987654321',
+  url: 'https://api.arkser.com/api/v3/file/0987654321',
   headers: {
     Authorization: 'YOUR_API_TOKEN'
   }
@@ -89,7 +88,7 @@ const axios = require('axios');
 
 const apiKey = 'YOUR_API_TOKEN';
 // Filter by type=video
-const url = 'https://api.fivemanage.com/api/v3/file?type=video';
+const url = 'https://api.arkser.com/api/v3/file?type=video';
 
 axios.get(url, {
     headers: { Authorization: apiKey }
@@ -109,7 +108,7 @@ const axios = require('axios');
 
 const apiKey = 'YOUR_API_TOKEN';
 const fileId = '7F9pGhN8qwErT1vx5aZk';
-const url = `https://api.fivemanage.com/api/v3/file/${fileId}`;
+const url = `https://api.arkser.com/api/v3/file/${fileId}`;
 
 axios.get(url, {
     headers: { Authorization: apiKey }

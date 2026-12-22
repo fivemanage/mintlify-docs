@@ -10,12 +10,12 @@ Welcome to the Arkser API reference. Our REST API allows you to programmatically
 All API requests should be made to the following base URL:
 
 ```http
-https://api.fivemanage.com/api/v3
+https://api.arkser.com/api/v3
 ```
 
 ## Authentication
 
-The Arkser API uses API Keys to authenticate requests. You can generate and manage your API keys from the [Tokens](https://app.fivemanage.com?to=/dashboard/:teamId/token) page in your dashboard.
+Open the [Arkser dashboard](https://app.arkser.com), select your workspace and choose **API Keys** to create or manage a token.
 
 To authenticate a request, include your API key in the `Authorization` header:
 
@@ -32,17 +32,17 @@ Authorization: YOUR_API_KEY
 Our API is organized around the following core functionalities:
 
 <CardGroup cols={2}>
-  <Card icon="images" href="/api-reference/image/upload-an-image" title="Media Management">
+  <Card icon="images" href="/api-reference/files/upload-file-multipart" title="Media Management">
     Upload, list, and delete images, videos, and audio files. Manage your game's assets with ease.
   </Card>
-  <Card icon="terminal" href="/api-reference/logs/submit-logs-1" title="Structured Logging">
+  <Card icon="terminal" href="/api-reference/logging/ingest-logs" title="Structured Logging">
     Submit logs from your game servers to a centralized, searchable dashboard.
   </Card>
   <Card icon="link" href="/guides/uploading-files/presigned-urls" title="Presigned URLs">
     Generate secure, temporary URLs for direct client-side uploads to our CDN.
   </Card>
-  <Card icon="bolt" href="/fivemanage/guides/logs/getting-started" title="SDK Integration">
-    Manage SDK tokens and heartbeats for seamless integration with FiveM and Roblox.
+  <Card icon="bolt" href="/guides/logs/game-integrations" title="SDK Integration">
+    Set up logging for your game server.
   </Card>
 </CardGroup>
 
@@ -55,7 +55,7 @@ The API returns data in JSON format. Successful requests will typically return a
   "status": "ok",
   "data": {
     "id": "7F9pGhN8qwErT1vx5aZk",
-    "url": "https://r2.fivemanage.com/<teamId>/7F9pGhN8qwErT1vx5aZk.jpg"
+    "url": "https://files.arksercdn.com/<teamId>/7F9pGhN8qwErT1vx5aZk.jpg"
   }
 }
 ```

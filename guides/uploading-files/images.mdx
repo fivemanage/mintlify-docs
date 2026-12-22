@@ -6,7 +6,7 @@ title: "Images"
 
 ## Uploading an image
 
-If you wish to upload an image to the Upload API, you can do so by sending a POST request to the https://api.fivemanage.com/api/v3/file endpoint.
+Send a `POST` request to `https://api.arkser.com/api/v3/file`.
 
 ### General
 
@@ -14,22 +14,21 @@ If you wish to upload an image to the Upload API, you can do so by sending a POS
 
 You need to send an `Authorization` header with your API key.
 
-#### Query parameters
-
-You can also send your API key as a query parameter `?apiKey=`. This is useful if you are using the Upload API in a browser.
+Keep the key on your server. For browser or game client uploads, request a [presigned URL](/guides/uploading-files/presigned-urls) on the server and send only the temporary URL to the client.
 
 #### Body
 
-The body of the request should be a form-data object with a file named `file` .
+Use `multipart/form-data` with the image in the `file` field.
 
 ### Uploading an image with Axios
 
 ```js
 const axios = require('axios');
 const fs = require('fs');
+const FormData = require('form-data');
 
 const apiKey = 'YOUR_API_TOKEN';
-const url = 'https://api.fivemanage.com/api/v3/file';
+const url = 'https://api.arkser.com/api/v3/file';
 
 const formData = new FormData();
 
@@ -47,12 +46,13 @@ formData.append("path", "path/to/folder")
 
 axios.post(url, formData, {
     headers: {
+        ...formData.getHeaders(),
         Authorization: apiKey,
     }
 }).then(res => {
-    console.log(res.data.url);
+    console.log(res.data.data.url);
 }).catch(err => {
-    console.error(err);
+    console.error(err.message);
 });
 ```
 
@@ -64,7 +64,7 @@ If you have a base64 encoded image, you can upload it using the `/v3/file/base64
 const axios = require('axios');
 
 const apiKey = 'YOUR_API_TOKEN';
-const url = 'https://api.fivemanage.com/api/v3/file/base64';
+const url = 'https://api.arkser.com/api/v3/file/base64';
 
 const data = {
     base64: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
@@ -82,9 +82,9 @@ axios.post(url, data, {
         'Content-Type': 'application/json'
     }
 }).then(res => {
-    console.log(res.data.url);
+    console.log(res.data.data.url);
 }).catch(err => {
-    console.error(err);
+    console.error(err.message);
 });
 ```
 
@@ -95,9 +95,8 @@ axios.post(url, data, {
 ```json
 {
   "data": {
-	// use this ID when you want to delete or get a file later
     "id": "7F9pGhN8qwErT1vx5aZk",
-    "url": "https://r2.fivemanage.com/6E9pGhN8qwErT1vx5aZk/7F9pGhN8qwErT1vx5aZk.webp"
+    "url": "https://files.arksercdn.com/6E9pGhN8qwErT1vx5aZk/7F9pGhN8qwErT1vx5aZk.webp"
   },
   "status": "ok"
 }
@@ -105,7 +104,7 @@ axios.post(url, data, {
 
 ### Deleting a file
 
-When we want to delete an image, we can do so by sending a DELETE request to the [https://api.fivemanage.com/api/v3/file/:path](https://r2.fivemanage.com/api/v3/file/:path) endpoint.
+To delete an image, send a [DELETE request](/api-reference/files/delete-file) to `https://api.arkser.com/api/v3/file/:path`.
 
 The `:path` parameter should be the ID or the file path of the image you want to delete. You can get the ID from the response when you upload an image (see above).
 
@@ -114,7 +113,7 @@ import axios from "axios";
 
 const options = {
   method: 'DELETE',
-  url: 'https://api.fivemanage.com/api/v3/file/0987654321',
+  url: 'https://api.arkser.com/api/v3/file/0987654321',
   headers: {
     Authorization: 'YOUR_API_TOKEN'
   }
@@ -136,7 +135,7 @@ const axios = require('axios');
 
 const apiKey = 'YOUR_API_TOKEN';
 // Filter by type=image
-const url = 'https://api.fivemanage.com/api/v3/file?type=image';
+const url = 'https://api.arkser.com/api/v3/file?type=image';
 
 axios.get(url, {
     headers: { Authorization: apiKey }
@@ -156,7 +155,7 @@ const axios = require('axios');
 
 const apiKey = 'YOUR_API_TOKEN';
 const fileId = '7F9pGhN8qwErT1vx5aZk';
-const url = `https://api.fivemanage.com/api/v3/file/${fileId}`;
+const url = `https://api.arkser.com/api/v3/file/${fileId}`;
 
 axios.get(url, {
     headers: { Authorization: apiKey }
@@ -179,7 +178,7 @@ You can upload an image using the base64 endpoint directly from Lua.
 
 ```lua
 local apiKey = "YOUR_API_TOKEN"
-local url = "https://api.fivemanage.com/api/v3/file/base64"
+local url = "https://api.arkser.com/api/v3/file/base64"
 local base64Image = "data:image/png;base64,..." -- Your base64 string
 
 PerformHttpRequest(url, function(statusCode, text, headers)
@@ -198,40 +197,13 @@ end, 'POST', json.encode({
 })
 ```
 
-There are a few ways to upload an image to the Image API. The easiest way is to use [Screenshot Basic](https://github.com/citizenfx/screenshot-basic).
-
 #### Screenshot Basic
 
-<Tabs>
-  <Tab title="Lua">
-    ##### Using headers
+For a client-side screenshot, [install the FiveM SDK](/fivem-sdk/installation) and [Screenshot Basic](https://github.com/citizenfx/screenshot-basic). Use the [image capture export](/fivem-sdk/images) so the API token stays on the server.
 
-    ```lua
-    exports['screenshot-basic']:requestScreenshotUpload('https://api.fivemanage.com/api/v3/file',
-    'file',
-    {
-        headers = {
-            Authorization = "YOUR_API_TOKEN"
-        }
-    },
-    function(data)
-        local resp = json.decode(data)
-        if resp then
-    		-- the url is in resp.data.url	
-            print(resp.data.url)
-        end
-    end)
-    ```
-
-    ##### Using query parameters
-
-    ```lua
-    exports['screenshot-basic']:requestScreenshotUpload('https://api.fivemanage.com/api/v3/file?apiKey=YOUR_API_TOKEN', 'file', function(data)
-        local resp = json.decode(data)
-        if resp then
-            print(resp.data.url)
-        end
-    end)
-    ```
-  </Tab>
-</Tabs>
+```lua
+local image = exports.fmsdk:takeImage()
+if image and image.url then
+    print(image.url)
+end
+```

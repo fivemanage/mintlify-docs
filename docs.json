@@ -2,6 +2,20 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Arkser Docs",
+  "redirects": [
+    {
+      "source": "/fivemanage/guides/:slug*",
+      "destination": "/guides/:slug*"
+    },
+    {
+      "source": "/api-reference/image/upload-an-image",
+      "destination": "/api-reference/files/upload-file-multipart"
+    },
+    {
+      "source": "/api-reference/logs/submit-logs-1",
+      "destination": "/api-reference/logging/ingest-logs"
+    }
+  ],
   "colors": {
     "primary": "#0D5DDE",
     "light": "#3C83F6",
@@ -17,7 +31,7 @@
         {
           "anchor": "Blog",
           "icon": "newspaper",
-          "href": "https://fivemanage.com/blog"
+          "href": "https://arkser.com/blog"
         }
       ]
     },
@@ -25,7 +39,7 @@
       {
         "product": "Arkser",
         "icon": "rocket",
-        "description": "Arkser is a platform for managing your media files.",
+          "description": "Store files, deliver media and search logs from your game servers.",
         "tabs": [
           {
             "tab": "Guides",
@@ -34,8 +48,7 @@
                 "group": "Getting started",
                 "pages": [
                   "index",
-                  "quickstart",
-                  "migrate-from-fivemerr"
+                  "quickstart"
                 ]
               },
               {
@@ -50,9 +63,9 @@
               {
                 "group": "Logs",
                 "pages": [
-                  "fivemanage/guides/logs/getting-started",
-                  "fivemanage/guides/logs/best-practices",
-                  "fivemanage/guides/logs/game-integrations"
+                  "guides/logs/getting-started",
+                  "guides/logs/best-practices",
+                  "guides/logs/game-integrations"
                 ]
               },
               {
@@ -65,16 +78,16 @@
                   {
                     "group": "Team",
                     "pages": [
-                      "fivemanage/guides/dashboard/team/manage-members",
-                      "fivemanage/guides/dashboard/team/roles"
+                      "guides/dashboard/team/manage-members",
+                      "guides/dashboard/team/roles"
                     ]
                   },
                   {
                     "group": "Storage",
                     "pages": [
-                      "fivemanage/guides/dashboard/storage/upload-files",
-                      "fivemanage/guides/dashboard/storage/settings",
-                      "fivemanage/guides/dashboard/storage/deleting-files"
+                      "guides/dashboard/storage/upload-files",
+                      "guides/dashboard/storage/settings",
+                      "guides/dashboard/storage/deleting-files"
                     ]
                   },
                   {
@@ -204,13 +217,13 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@fivemanage.com"
+        "href": "mailto:support@arkser.com"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://app.fivemanage.com"
+      "href": "https://app.arkser.com"
     }
   },
   "contextual": {
@@ -227,9 +240,9 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
+      "x": "https://x.com/arkser",
       "github": "https://github.com/arkser-hq",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "discord": "https://discord.gg/APWtE5rC5k"
     }
   }
 }

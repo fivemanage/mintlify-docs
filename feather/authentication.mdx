@@ -1,0 +1,79 @@
+---
+title: "Authenticate Feather with Hytale"
+sidebarTitle: "Hytale authentication"
+description: "Sign in to Feather with a Hytale device code, select a player profile, or pass server provider tokens to Docker Compose for unattended startup."
+---
+
+The Hytale release client requires an authenticated server. Use **device-memory** when you can sign in at startup, or **tokens** when a service starts Feather unattended. Neither method requires an Arkser API key.
+
+## Sign in with a device code
+
+The [Docker quickstart](/feather/quickstart) sets `FEATHER_AUTH=device-memory`. For Compose, you can set the same mode in `feather.toml`:
+
+```toml
+[auth]
+mode = "device-memory"
+```
+
+1. Start Feather in the foreground. Open the Hytale authorization URL from the log and enter the code in your browser.
+2. Approve the request and wait until Feather logs `authenticated=true`.
+3. To switch accounts, stop Feather and restart it. Sign in with the other account when prompted.
+
+If your account has several profiles, pass `-e HYTALE_PROFILE=YourUsername` before the Docker image name, or add `HYTALE_PROFILE: "YourUsername"` to the Compose service's `environment` section. You can also use a profile UUID.
+
+<Warning>
+  Anyone with access to the startup logs could see the device code. Keep it private and redact it before sharing logs.
+</Warning>
+
+## Start with provider tokens
+
+Obtain a server session token and identity token following the [Hytale Server Provider Authentication Guide](https://support.hytale.com/hc/en-us/articles/45328341414043-Server-Provider-Authentication-Guide). Make both values available to your Docker client through your deployment environment or secret manager.
+
+<Tabs>
+  <Tab title="Docker">
+    Pass the variable names so Docker reads their values from the current environment:
+
+    ```bash
+    docker run --rm --network host \
+      -e FEATHER_AUTH=tokens \
+      -e HYTALE_SERVER_SESSION_TOKEN \
+      -e HYTALE_SERVER_IDENTITY_TOKEN \
+      ghcr.io/arkser-hq/feather:latest
+    ```
+  </Tab>
+  <Tab title="Docker Compose">
+    Replace the `environment` section under `services.feather` in the [Compose example](/feather/docker-compose):
+
+    ```yaml
+    environment:
+      FEATHER_CONFIG: /config/feather.toml
+      FEATHER_AUTH: tokens
+      HYTALE_SERVER_SESSION_TOKEN: "${HYTALE_SERVER_SESSION_TOKEN:?Set the Hytale session token}"
+      HYTALE_SERVER_IDENTITY_TOKEN: "${HYTALE_SERVER_IDENTITY_TOKEN:?Set the Hytale identity token}"
+    ```
+
+    Start the service in the background and check the logs:
+
+    ```bash
+    docker compose up -d
+    docker compose logs -f feather
+    ```
+  </Tab>
+</Tabs>
+
+Feather validates the pair at startup. Expect `authenticated=true` without a device prompt. Keep token values out of `feather.toml`, version control, and screenshots. Anyone with permission to inspect the container environment may be able to read them.
+
+## How Feather selects a mode
+
+1. `FEATHER_AUTH` takes precedence. Remove any previous `FEATHER_AUTH=device-memory` override when switching to provider tokens.
+2. Otherwise, setting **either** provider token selects `tokens` mode. Both tokens are required, even if `auth.mode` specifies device login.
+3. Otherwise, Feather uses `auth.mode`, which defaults to `device`.
+
+| Mode | Behavior |
+| --- | --- |
+| `device-memory` | Sign in on each launch. Credentials stay in memory. Recommended for interactive Docker sessions. |
+| `tokens` | Supply both provider tokens at startup. Feather keeps the session in memory. |
+| `device` | Store the refresh token and selected profile in the operating system keyring. Falls back to memory if the keyring is unavailable. |
+| `development` | Accept unverified player details for local protocol tests. The Hytale release client can't join. |
+
+If you use `device` outside Docker, stop Feather and run `feather auth logout` to clear the saved keyring login. With `device-memory`, stopping Feather clears the login.

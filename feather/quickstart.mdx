@@ -1,0 +1,57 @@
+---
+title: "Start a Hytale waiting room with Docker"
+sidebarTitle: "Docker quickstart"
+description: "Run Feather from GitHub Container Registry or GitLab, sign in with Hytale, and connect to your local waiting room on UDP port 5520."
+---
+
+Use either public Docker image to try Feather's loading screen. You won't need a configuration file, Java, or a separate Hytale server.
+
+## Before you start
+
+- Use Docker Engine on **Linux x86-64** (`linux/amd64`) and a terminal on the same machine as your **Hytale release build 299** client.
+- Make sure UDP port `5520` is free. If your game server already uses it, add `-e FEATHER_BIND=127.0.0.1:5521` before the image name and connect to port `5521` instead.
+
+## Run Feather
+
+Choose one registry. Both images come from the Feather project on [GitHub](https://github.com/arkser-hq/feather) and [GitLab](https://gitlab.com/arkser-hq/runtime/feather). Docker downloads the image on the first run.
+
+<CodeGroup>
+```bash GitHub Container Registry
+docker run --rm -it --network host \
+  -e FEATHER_AUTH=device-memory \
+  ghcr.io/arkser-hq/feather:latest
+```
+
+```bash GitLab Container Registry
+docker run --rm -it --network host \
+  -e FEATHER_AUTH=device-memory \
+  registry.gitlab.com/arkser-hq/runtime/feather:latest
+```
+</CodeGroup>
+
+Feather listens on the loopback interface. `--network host` lets your local Hytale client reach it at `127.0.0.1`. Publishing a port with `-p` on Docker's default bridge won't reach that listener.
+
+## Sign in and join
+
+1. Open the Hytale authorization URL from your terminal in a browser. Enter the device code and approve the sign-in. Keep the code private.
+2. Wait for `listening` with `playable=false authenticated=true`. Leave the terminal open.
+3. In Hytale, open **Direct Connect** and enter `127.0.0.1:5520`.
+
+You'll see **Waiting for a server...** for five seconds. Feather then disconnects you with **Waiting room closed. Please reconnect later.** This is the expected result until you [set a transfer destination](/feather/player-transfers).
+
+Press **Ctrl+C** to stop Feather. `device-memory` keeps your login in memory for this run. See [authentication](/feather/authentication) if you need unattended startup or have multiple Hytale profiles.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Direct Connect can't reach Feather | Use the address in the `listening` log on the Docker host. A second computer on the same LAN can't connect. |
+| `Address already in use` | Stop the other process on that UDP port or change `FEATHER_BIND` and the Direct Connect address together. |
+| Docker reports no matching manifest | Check that your Docker host runs Linux on an x86-64 processor. |
+| Your old environment settings have no effect | [Switch to the current variable names](/feather/configuration#upgrade-from-older-environment-variables). |
+
+## Next steps
+
+- [Use Docker Compose](/feather/docker-compose) to keep the same settings across restarts.
+- [Enable the playable courtyard](/feather/courtyard) to let players stay connected and explore.
+- [Transfer players to a Hytale server](/feather/player-transfers) after a fixed delay.

@@ -1,0 +1,83 @@
+---
+title: "Run Feather with Docker Compose"
+sidebarTitle: "Docker Compose"
+description: "Set up a Hytale waiting room with compose.yaml and feather.toml. Mount configuration files, inspect logs, pin an image version, and update Feather."
+---
+
+Use Docker Compose to keep your Feather settings on the host. This setup starts a loading screen on `127.0.0.1:5520` and waits for Hytale sign-in. It works without a courtyard profile or destination server.
+
+## Create the configuration
+
+In an empty folder, save the following as `feather.toml`:
+
+```toml
+[server]
+bind = "127.0.0.1:5520"
+
+[auth]
+mode = "device-memory"
+```
+
+Save `compose.yaml` in the same folder:
+
+```yaml
+services:
+  feather:
+    image: ghcr.io/arkser-hq/feather:latest
+    network_mode: host
+    stdin_open: true
+    tty: true
+    environment:
+      FEATHER_CONFIG: /config/feather.toml
+    volumes:
+      - ./feather.toml:/config/feather.toml:ro
+```
+
+To pull from GitLab, change `image` to `registry.gitlab.com/arkser-hq/runtime/feather:latest`. Both examples use Linux host networking because Feather only accepts local connections.
+
+## Start and verify
+
+Run these commands from the folder containing both files:
+
+```bash
+docker compose config --quiet
+docker compose up
+```
+
+Compose validates the YAML. Feather checks the TOML on startup. Look for `loaded configuration` with `/config/feather.toml`, then follow the Hytale sign-in prompt. When you see `listening` and `authenticated=true`, join `127.0.0.1:5520` using **Direct Connect**.
+
+Press **Ctrl+C** to stop the service. To start without a sign-in prompt, [configure provider tokens](/feather/authentication#start-with-provider-tokens).
+
+## Change the waiting room
+
+Edit `feather.toml` on the host. You can combine both options:
+
+- [Add a courtyard](/feather/courtyard#use-docker-compose) by mounting `lobby.bin` and enabling `[lobby]`.
+- [Add a transfer timer](/feather/player-transfers) by setting the listener port and `[transfer]` destination.
+
+Recreate the container after editing the files so Docker picks up the new mounts and environment:
+
+```bash
+docker compose up --force-recreate
+```
+
+If Feather can't read a mounted file, check that the host path points to a file and that the container user (UID `65532`) has read access. Create each file before starting Compose. A missing source path can cause Docker to mount a directory in its place.
+
+## Pin or update the image
+
+`latest` can change with each push to the main branch. For a repeatable setup, pull the image and inspect its digest:
+
+```bash
+docker compose pull
+docker image inspect ghcr.io/arkser-hq/feather:latest \
+  --format '{{index .RepoDigests 0}}'
+```
+
+For GitLab, use the GitLab image name in `docker image inspect`. Copy the full `registry/path@sha256:...` result into `image:` in `compose.yaml`. Each registry has its own digest.
+
+To update, stop the service with **Ctrl+C** and follow the steps for your image:
+
+- **Using `latest`:** Run `docker compose pull`, then `docker compose up`.
+- **Using a digest:** Run `docker pull` with your registry's `:latest` image, inspect its digest as shown above, and update `image:` before running `docker compose up`. Keep the previous digest if you need to roll back.
+
+To remove the service, run `docker compose down`. Keep `compose.yaml`, `feather.toml`, and any courtyard profile for the next time you start it.

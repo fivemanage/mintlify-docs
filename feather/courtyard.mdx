@@ -1,0 +1,86 @@
+---
+title: "Set up a playable Hytale lobby with Feather"
+sidebarTitle: "Playable courtyard"
+description: "Generate a lobby.bin profile from Hytale build 299 and mount it in Docker so players can explore a shared courtyard, chat, and use emotes while they wait."
+---
+
+The courtyard lets players move around together while they wait for a [server transfer](/feather/player-transfers). With transfers disabled, they can stay in the lobby indefinitely.
+
+Feather's Docker image reads a `lobby.bin` file containing the game data it needs for the courtyard. You only need Java and a local Hytale installation to create that file. If you already have a matching `.local/lobby.bin` from Feather, [skip to the Docker setup](#run-the-courtyard).
+
+## Generate a profile
+
+On a machine with **Hytale release build 299**, install a **JDK 25 or newer** and `curl`. The commands below run Feather's standalone exporter on Linux. They use a fresh folder because the exporter writes files to its working directory.
+
+1. Create a folder and point `HYTALE_GAME_DIR` at your installed release. For Flatpak, use `$HOME/.var/app/com.hypixel.HytaleLauncher/data/Hytale/install/release/package/game/latest` instead.
+
+   ```bash
+   mkdir feather-profile && cd feather-profile
+   export HYTALE_GAME_DIR="$HOME/.local/share/Hytale/install/release/package/game/latest"
+   ls "$HYTALE_GAME_DIR/Server/HytaleServer.jar" "$HYTALE_GAME_DIR/Assets.zip"
+   ```
+
+2. Check that both files exist. Download [Feather's build 299 exporter](https://github.com/arkser-hq/feather/blob/4ae2bc9fbfe54ade21a0fc771d875a1c18ec8df9/tools/ExportLobby.java) and verify its checksum:
+
+   ```bash
+   curl -fsSLo ExportLobby.java \
+     https://raw.githubusercontent.com/arkser-hq/feather/4ae2bc9fbfe54ade21a0fc771d875a1c18ec8df9/tools/ExportLobby.java
+   echo 'faf3482183d5fe4cf3f102c42fddd540b5544a9159a3b3695cd878546301e86c  ExportLobby.java' | sha256sum -c -
+   ```
+
+3. Continue only if the check prints `ExportLobby.java: OK` and you're in the new `feather-profile` folder. The exporter writes `permissions.json` and other temporary server files. Run it with your trusted Hytale installation:
+
+   ```bash
+   printf '%s\n' '{"users":{},"groups":{}}' > permissions.json
+   java -XX:ActiveProcessorCount=4 -Xmx5g --enable-native-access=ALL-UNNAMED \
+     -cp "$HYTALE_GAME_DIR/Server/HytaleServer.jar" \
+     ExportLobby.java "$HYTALE_GAME_DIR/Assets.zip" lobby.bin
+   ```
+
+After the command finishes successfully, copy `lobby.bin` into the folder where you run Docker or keep `compose.yaml`. You can reuse the profile across restarts.
+
+<Note>
+  Keep the generated file private and follow the [Hytale shared-source license](https://hytale.com/shared-source-license). The client, server JAR, and assets must match the supported Hytale build.
+</Note>
+
+## Run the courtyard
+
+Stop the [loading screen container](/feather/quickstart) if it's still running. From the folder containing `lobby.bin`, run:
+
+```bash
+docker run --rm -it --network host \
+  -e FEATHER_AUTH=device-memory \
+  -e FEATHER_LOBBY=/data/lobby.bin \
+  --mount type=bind,src="$PWD/lobby.bin",dst=/data/lobby.bin,readonly \
+  ghcr.io/arkser-hq/feather:latest
+```
+
+`FEATHER_LOBBY` enables the courtyard and points Feather to the file **inside the container**. The published image doesn't include Java, so use the mounted path instead of `auto`.
+
+## Use Docker Compose
+
+If you're using [Docker Compose](/feather/docker-compose), add this section to `feather.toml`:
+
+```toml
+[lobby]
+enabled = true
+profile = "/data/lobby.bin"
+```
+
+Replace the `volumes` list under `services.feather` in `compose.yaml` with both mounts:
+
+```yaml
+volumes:
+  - ./feather.toml:/config/feather.toml:ro
+  - ./lobby.bin:/data/lobby.bin:ro
+```
+
+Run `docker compose up --force-recreate`.
+
+## Join the lobby
+
+Sign in and wait for `playable=true authenticated=true`. In **Direct Connect**, use the address in the `listening` log. The default is `127.0.0.1:5520`.
+
+- **Still seeing a loading screen?** Check `playable` in the log. A TOML profile path alone doesn't enable the lobby. Set `lobby.enabled = true` or pass `FEATHER_LOBBY`.
+- **Can't open the profile?** Check that the mounted file is readable by the container user and the path inside Docker matches the setting.
+- **Profile validation failed?** Regenerate `lobby.bin` using the matching release JAR and assets. Replace the mounted file and recreate the container.

@@ -1,0 +1,83 @@
+---
+title: "Feather configuration: feather.toml and environment variables"
+sidebarTitle: "Configuration reference"
+description: "Find Feather's TOML settings, environment variables, and defaults for Hytale authentication, lobby profiles, ports, and player transfers."
+---
+
+Feather works without a configuration file. Use environment variables for a [single Docker run](/feather/quickstart) or mount `feather.toml` with [Docker Compose](/feather/docker-compose). Restart Feather to apply changes.
+
+## Complete Docker example
+
+This configuration opens a courtyard on `127.0.0.1:5521` and transfers each player to `127.0.0.1:5520` after 30 seconds. [Mount the courtyard profile](/feather/courtyard#use-docker-compose) at `/data/lobby.bin` or set `enabled = false` under `[lobby]` to use the loading screen.
+
+```toml
+[server]
+bind = "127.0.0.1:5521"
+
+[auth]
+mode = "device-memory"
+
+[lobby]
+enabled = true
+profile = "/data/lobby.bin"
+
+[transfer]
+enabled = true
+target = "127.0.0.1:5520"
+wait_seconds = 30
+```
+
+## Configuration file
+
+Set `FEATHER_CONFIG` to an existing file, such as `/config/feather.toml` inside Docker. An empty or missing explicit path stops startup. If you leave the variable unset, Feather uses the first `feather.toml` it finds:
+
+1. In the working directory (`/app` in the Docker image).
+2. Beside the Feather executable.
+3. In the `feather` folder under your user configuration directory, such as `~/.config/feather/feather.toml` on Linux.
+
+Feather fills omitted settings with defaults, applies environment overrides, then validates the result. Unknown TOML sections or keys cause a startup error. In the logs, `loaded configuration` shows which file was selected.
+
+## Settings and defaults
+
+| TOML key | Environment variable | Default | Accepted values |
+| --- | --- | --- | --- |
+| `server.bind` | `FEATHER_BIND` | `127.0.0.1:5520` | Loopback IP and UDP port, such as `127.0.0.1:5521` or `[::1]:5520`. |
+| `auth.mode` | `FEATHER_AUTH` | `device` | `device`, `device-memory`, `tokens`, or `development`. See [authentication precedence](/feather/authentication#how-feather-selects-a-mode). |
+| `lobby.enabled` | — | `false` | `true` enables the [playable courtyard](/feather/courtyard). |
+| `lobby.profile` | `FEATHER_LOBBY` | `auto` | Path to a generated `lobby.bin`, or `auto` for generation on a machine with Hytale and a JDK. |
+| `transfer.enabled` | — | `false` | `true` enables [player transfers](/feather/player-transfers) and requires a target. |
+| `transfer.target` | `FEATHER_TARGET` | Unset | Destination IP and nonzero port reachable by the client. |
+| `transfer.wait_seconds` | `FEATHER_WAIT_SECS` | `5` | Whole seconds from `1` to `300`, including when transfers are off. |
+
+### What enables the lobby or transfers?
+
+- **In TOML**, set `enabled = true` in the corresponding section. Setting `profile` or `target` alone leaves that feature disabled by default.
+- **In the environment**, `FEATHER_LOBBY` enables the lobby and `FEATHER_TARGET` enables transfers, even when the file says `enabled = false`. To disable either feature, remove its variable and turn it off in the file.
+- **Empty values** don't disable features. Feather rejects an empty `FEATHER_LOBBY`, an empty profile for an enabled lobby, and a target without a valid IP and port.
+
+### Addresses and timers
+
+`0.0.0.0` isn't a valid listener. Use a loopback address. For the transfer target, use a numeric unicast IP address and port. Hostnames, unspecified addresses, multicast addresses, and Feather's own listening address are invalid.
+
+Without transfers, the loading screen disconnects players after `wait_seconds`. The courtyard ignores the timer and stays open. With transfers, both modes send the client to the destination when the timer expires.
+
+## Additional environment variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `FEATHER_CONFIG` | Automatic lookup | Select a single TOML file. |
+| `HYTALE_PROFILE` | Saved or only profile | Select a Hytale username or profile UUID for device sign-in. |
+| `HYTALE_SERVER_SESSION_TOKEN` | Unset | Server session token for [provider authentication](/feather/authentication#start-with-provider-tokens). |
+| `HYTALE_SERVER_IDENTITY_TOKEN` | Unset | Server identity token paired with the session token. |
+| `HYTALE_GAME_DIR` | Launcher locations | Release directory containing `Server/HytaleServer.jar` and `Assets.zip` for automatic profile generation. |
+| `JAVA_HOME` | `java` on `PATH` | JDK directory for automatic profile generation. |
+
+## Courtyard profiles
+
+In Docker, set the profile to a mounted file such as `/data/lobby.bin`. The image doesn't contain a JDK. See [Generate a profile](/feather/courtyard#generate-a-profile).
+
+Outside Docker, `auto` uses an installed Hytale build 299 and JDK 25 or newer. Feather runs the server JAR from the release directory, so use a trusted installation. It caches `.local/lobby.bin` and rebuilds it if validation fails or the installed JAR or assets are newer. To force regeneration, stop Feather, delete the cached file, and restart with `FEATHER_LOBBY=auto`.
+
+## Upgrade from older environment variables
+
+Replace the old `LIMBO_*` prefix with `FEATHER_*` in Docker commands, Compose environment entries, and deployment settings. For example, `LIMBO_WAIT_SECS` becomes `FEATHER_WAIT_SECS`. Feather ignores the old names. The `HYTALE_*` variables and TOML keys keep their names.

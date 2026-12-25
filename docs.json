@@ -52,6 +52,21 @@
                 ]
               },
               {
+                "group": "Self-hosted tools",
+                "pages": [
+                  {
+                    "type": "link",
+                    "title": "Arkser Lite",
+                    "href": "https://arkser.com/docs/lite/guides/introduction-to-lite"
+                  },
+                  {
+                    "type": "link",
+                    "title": "Feather: Hytale waiting room",
+                    "href": "https://arkser.com/docs/feather"
+                  }
+                ]
+              },
+              {
                 "group": "Uploading files",
                 "pages": [
                   "guides/uploading-files/first-steps",
@@ -201,6 +216,40 @@
                 "pages": [
                   "lite/guides/logs-storage/clickhouse",
                   "lite/guides/logs-storage/minio"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "product": "Feather",
+        "icon": "feather-pointed",
+        "description": "Run a Hytale waiting room in Docker and test player transfers locally.",
+        "tabs": [
+          {
+            "tab": "Guides",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "feather",
+                  "feather/quickstart",
+                  "feather/docker-compose"
+                ]
+              },
+              {
+                "group": "Waiting room guides",
+                "pages": [
+                  "feather/courtyard",
+                  "feather/player-transfers"
+                ]
+              },
+              {
+                "group": "Server settings",
+                "pages": [
+                  "feather/authentication",
+                  "feather/configuration"
                 ]
               }
             ]

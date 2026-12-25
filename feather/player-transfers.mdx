@@ -1,0 +1,59 @@
+---
+title: "Transfer players from Feather to a Hytale server"
+sidebarTitle: "Player transfers"
+description: "Set a Hytale transfer destination and a per-player delay in Docker or feather.toml. Test a 30-second handoff from a loading screen or playable lobby."
+---
+
+This example puts Feather on `127.0.0.1:5521` and your main Hytale server on `127.0.0.1:5520`. Each player waits 30 seconds in Feather before their client connects to the main server.
+
+## Check the destination first
+
+Stop any [quickstart](/feather/quickstart) container using port `5520`. Start your main Hytale server, join `127.0.0.1:5520` with **Direct Connect**, then disconnect and leave that server running.
+
+For a remote destination, replace the target with an IP address and port the **player's client** can reach. `127.0.0.1` always refers to the client's own machine. Feather itself still listens locally.
+
+## Set the timer
+
+<Tabs>
+  <Tab title="Docker">
+    Setting `FEATHER_TARGET` enables transfers. This command uses the loading screen:
+
+    ```bash
+    docker run --rm -it --network host \
+      -e FEATHER_AUTH=device-memory \
+      -e FEATHER_BIND=127.0.0.1:5521 \
+      -e FEATHER_TARGET=127.0.0.1:5520 \
+      -e FEATHER_WAIT_SECS=30 \
+      ghcr.io/arkser-hq/feather:latest
+    ```
+
+    To use the [playable courtyard](/feather/courtyard), add the `FEATHER_LOBBY` setting and profile mount from the courtyard command.
+  </Tab>
+  <Tab title="Docker Compose">
+    In the [Compose setup](/feather/docker-compose), update `[server]` and add `[transfer]` in `feather.toml`. Keep your existing `[auth]` and any `[lobby]` settings.
+
+    ```toml
+    [server]
+    bind = "127.0.0.1:5521"
+
+    [transfer]
+    enabled = true
+    target = "127.0.0.1:5520"
+    wait_seconds = 30
+    ```
+
+    Start Feather with `docker compose up --force-recreate`.
+  </Tab>
+</Tabs>
+
+## Verify the transfer
+
+1. Sign in if prompted. Check that the `listening` log shows `127.0.0.1:5521`, `wait_secs: 30`, and the target on port `5520`.
+2. Join **`127.0.0.1:5521`** in Hytale. Joining port `5520` skips the waiting room.
+3. Wait for the client to connect to your main server. In courtyard mode, the timer starts when you enter the courtyard.
+
+The wait can be any whole number from `1` to `300` seconds. Feather sends the transfer even if the destination is full or offline. If the client leaves Feather but can't join the destination, try the target directly and check its capacity.
+
+## Turn transfers off
+
+Remove `FEATHER_TARGET` and set `transfer.enabled = false` if you enabled it in the file. Restart Feather. The loading screen now disconnects players after the configured delay. Players in the courtyard can stay indefinitely.

@@ -1,0 +1,45 @@
+---
+title: "Feather: Hytale limbo server and waiting room"
+sidebarTitle: "Introduction to Feather"
+description: "Run a Hytale limbo server in Docker. Give players a loading screen or a playable multiplayer lobby, then transfer them to another Hytale server on a timer."
+---
+
+Feather is a lightweight Hytale waiting room that runs alongside your game server. Players join Feather first. When each player's wait ends, their Hytale client connects directly to the destination server.
+
+[Start Feather with Docker](/feather/quickstart) using the public GitHub or GitLab image. You can try the waiting room with just the Hytale client before setting up a second server.
+
+<Note>
+  Feather supports **Hytale release build 299** and listens on loopback addresses only. Run the Hytale client on the same machine as Feather. The destination server can be anywhere the client can reach.
+</Note>
+
+## Choose how players wait
+
+| Mode | What players see | Without a destination |
+| --- | --- | --- |
+| Loading screen (default) | A progress bar and “Waiting for a server...” | After five seconds by default, Feather disconnects the player and asks them to reconnect later. |
+| Playable courtyard | A shared lobby where players can move around, chat, and use emotes | Players can stay as long as they like. |
+
+The loading screen works with the Docker image alone. The courtyard needs a `lobby.bin` profile that you [generate once from your Hytale installation](/feather/courtyard).
+
+## How transfers work
+
+For example, point Direct Connect at Feather on port `5521` and set a 30-second wait. After 30 seconds, Feather sends the client to your main server on port `5520`. Someone joining ten seconds later gets their own full 30 seconds.
+
+Feather doesn't track open slots or manage a queue. It sends the transfer even if the destination is offline or full.
+
+<CardGroup cols={2}>
+  <Card title="Docker quickstart" icon="docker" href="/feather/quickstart">
+    Start the loading screen and connect with Hytale.
+  </Card>
+  <Card title="Docker Compose" icon="file-code" href="/feather/docker-compose">
+    Save settings in feather.toml and update the container.
+  </Card>
+  <Card title="Playable courtyard" icon="gamepad" href="/feather/courtyard">
+    Create a lobby where players can move, chat, and use emotes.
+  </Card>
+  <Card title="Test player transfers" icon="arrow-right-arrow-left" href="/feather/player-transfers">
+    Connect a waiting room to a second server with a 30-second timer.
+  </Card>
+</CardGroup>
+
+See [Hytale authentication](/feather/authentication) for unattended startup and the [configuration reference](/feather/configuration) for every setting and default.

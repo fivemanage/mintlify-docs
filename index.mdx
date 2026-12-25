@@ -1,16 +1,14 @@
 ---
 title: "Introduction to Arkser"
-description: "The ultimate toolkit for game developers: High-performance CDN and structured logging."
+description: "Deliver game media, search server logs, self-host Arkser Lite, or run a Hytale waiting room with Feather."
 icon: "book"
 ---
 
-Arkser is a comprehensive management platform designed to streamline game development and server operations. We provide the essential infrastructure for game creators to handle media assets and monitor server activity with ease.
+Use Arkser to deliver images and videos to players and search logs from your game servers. To host storage and logging on your own infrastructure, see [Arkser Lite](/lite/guides/introduction-to-lite).
 
-By combining a lightning-fast **CDN** for game assets with a robust **Structured Logging** service, Arkser allows you to focus on building your game while we handle the heavy lifting of storage and data management.
+For Hytale, you can [start a Feather waiting room in Docker](/feather/quickstart) and test player transfers locally. Sign in with Hytale to join the lobby. You don't need an Arkser API key.
 
-## Core Products
-
-Explore the two pillars of the Arkser ecosystem.
+## Arkser cloud services
 
 <CardGroup cols={2}>
   <Card title="Image & Video CDN" icon="image" href="/guides/uploading-files/images">
@@ -18,6 +16,17 @@ Explore the two pillars of the Arkser ecosystem.
   </Card>
   <Card title="Structured Logging" icon="terminal" href="/guides/logs/getting-started">
     Centralize your game logs in one searchable dashboard. Track player interactions, economy changes, and server performance with easy-to-use SDKs and deep search capabilities.
+  </Card>
+</CardGroup>
+
+## Self-hosted tools
+
+<CardGroup cols={2}>
+  <Card title="Arkser Lite" icon="feather" href="/lite/guides/introduction-to-lite">
+    Host file storage and searchable game server logs on your own infrastructure.
+  </Card>
+  <Card title="Feather: Hytale waiting room" icon="feather-pointed" href="/feather">
+    Run a Hytale limbo server with Docker Compose. Let players explore a shared courtyard or wait on a loading screen before joining your main server.
   </Card>
 </CardGroup>
 

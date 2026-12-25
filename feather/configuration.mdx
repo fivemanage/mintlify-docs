@@ -76,7 +76,7 @@ Without transfers, the loading screen disconnects players after `wait_seconds`. 
 
 In Docker, set the profile to a mounted file such as `/data/lobby.bin`. The image doesn't contain a JDK. See [Generate a profile](/feather/courtyard#generate-a-profile).
 
-Outside Docker, `auto` uses an installed Hytale build 299 and JDK 25 or newer. Feather runs the server JAR from the release directory, so use a trusted installation. It caches `.local/lobby.bin` and rebuilds it if validation fails or the installed JAR or assets are newer. To force regeneration, stop Feather, delete the cached file, and restart with `FEATHER_LOBBY=auto`.
+Outside Docker, `auto` requires Hytale 0.8.3 and JDK 25 or newer to generate a profile. Feather runs the server JAR from the release directory, so use a trusted installation. It caches `.local/lobby.bin` and rebuilds it if validation fails or the installed JAR or assets are newer. To force regeneration, stop Feather, delete the cached file, and restart with `FEATHER_LOBBY=auto`.
 
 ## Upgrade from older environment variables
 

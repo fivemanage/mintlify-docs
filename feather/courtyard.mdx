@@ -1,7 +1,7 @@
 ---
 title: "Set up a playable Hytale lobby with Feather"
 sidebarTitle: "Playable courtyard"
-description: "Generate a lobby.bin profile from Hytale build 299 and mount it in Docker so players can explore a shared courtyard, chat, and use emotes while they wait."
+description: "Generate a lobby.bin profile from Hytale 0.8.3 and mount it in Docker so players can explore a shared courtyard, chat, and use emotes while they wait."
 ---
 
 The courtyard lets players move around together while they wait for a [server transfer](/feather/player-transfers). With transfers disabled, they can stay in the lobby indefinitely.
@@ -10,7 +10,7 @@ Feather's Docker image reads a `lobby.bin` file containing the game data it need
 
 ## Generate a profile
 
-On a machine with **Hytale release build 299**, install a **JDK 25 or newer** and `curl`. The commands below run Feather's standalone exporter on Linux. They use a fresh folder because the exporter writes files to its working directory.
+On a machine with **Hytale 0.8.3**, install **JDK 25 or newer** and `curl`. The commands below run Feather's standalone exporter on Linux. They use a fresh folder because the exporter writes files to its working directory.
 
 1. Create a folder and point `HYTALE_GAME_DIR` at your installed release. For Flatpak, use `$HOME/.var/app/com.hypixel.HytaleLauncher/data/Hytale/install/release/package/game/latest` instead.
 
@@ -20,7 +20,7 @@ On a machine with **Hytale release build 299**, install a **JDK 25 or newer** an
    ls "$HYTALE_GAME_DIR/Server/HytaleServer.jar" "$HYTALE_GAME_DIR/Assets.zip"
    ```
 
-2. Check that both files exist. Download [Feather's build 299 exporter](https://github.com/arkser-hq/feather/blob/4ae2bc9fbfe54ade21a0fc771d875a1c18ec8df9/tools/ExportLobby.java) and verify its checksum:
+2. Check that both files exist. Download [Feather's exporter for Hytale 0.8.3](https://github.com/arkser-hq/feather/blob/4ae2bc9fbfe54ade21a0fc771d875a1c18ec8df9/tools/ExportLobby.java) and verify its checksum:
 
    ```bash
    curl -fsSLo ExportLobby.java \
